@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food List - Food Capture Assistant</title>
+  <link rel="stylesheet" href="foodlist.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="page-title">My Food List</h1>
+      <div class="header-actions">
+        <span id="food-count" class="food-count"></span>
+        <button id="btn-clear-all" class="btn btn-danger-outline">Clear All</button>
+      </div>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="today" id="tab-today">Today</button>
+      <button class="tab" data-tab="all" id="tab-all">All</button>
+      <button class="tab" data-tab="favorites" id="tab-favorites">Favorites</button>
+    </div>
+    <div id="empty-state" class="empty-state" style="display:none;">
+      <div class="empty-icon">🍽️</div>
+      <p id="empty-text"></p>
+      <p class="empty-hint" id="empty-hint"></p>
+    </div>
+    <div id="food-grid" class="food-grid"></div>
+  </div>
+  <script src="locales.js"></script>
+  <script src="foodlist.js"></script>
+</body>
+</html>

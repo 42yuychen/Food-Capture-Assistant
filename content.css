@@ -1,0 +1,175 @@
+/* Capture Overlay */
+#food-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647;
+  cursor: crosshair;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Selection Rectangle */
+#food-selection {
+  position: fixed;
+  border: 2px solid #f97316;
+  background: rgba(249, 115, 22, 0.1);
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* Result Tooltip */
+#food-result-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  padding: 16px 18px;
+  max-width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: food-fade-in 0.2s ease;
+}
+
+@keyframes food-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#food-result-tooltip .food-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #94a3b8;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#food-result-tooltip .food-close:hover {
+  color: #475569;
+}
+
+/* Loading */
+#food-result-tooltip .food-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+#food-result-tooltip .food-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fed7aa;
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: food-spin 0.6s linear infinite;
+}
+
+@keyframes food-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error */
+#food-result-tooltip .food-error {
+  color: #ef4444;
+  font-size: 13px;
+}
+
+/* Success Header */
+#food-result-tooltip .food-success-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16a34a;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Food Item Row */
+#food-result-tooltip .food-item-row {
+  margin-bottom: 8px;
+}
+
+#food-result-tooltip .food-item-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  display: block;
+}
+
+#food-result-tooltip .food-item-name-en {
+  font-size: 12px;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 4px;
+}
+
+#food-result-tooltip .food-item-meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+#food-result-tooltip .food-type-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+#food-result-tooltip .food-type-ingredient {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+#food-result-tooltip .food-type-dish {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+#food-result-tooltip .food-calorie-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+#food-result-tooltip .food-more {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+#food-result-tooltip .food-no-items {
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* View Details Button */
+#food-result-tooltip .food-view-details {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+#food-result-tooltip .food-view-details:hover {
+  background: #ffedd5;
+}

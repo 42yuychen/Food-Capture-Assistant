@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h1 class="popup-title" id="popup-title">Food Capture Assistant</h1>
+    <p class="popup-hint" id="popup-hint"></p>
+    <div id="mode-indicator" class="mode-indicator"></div>
+    <div class="popup-buttons">
+      <button id="btn-capture" class="popup-btn btn-accent">
+        <span class="btn-icon">📷</span>
+        <span id="label-capture"></span>
+      </button>
+      <button id="btn-foodlist" class="popup-btn btn-primary">
+        <span class="btn-icon">🍽️</span>
+        <span id="label-foodlist"></span>
+      </button>
+      <button id="btn-settings" class="popup-btn btn-secondary">
+        <span class="btn-icon">⚙️</span>
+        <span id="label-settings"></span>
+      </button>
+    </div>
+  </div>
+  <script src="locales.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

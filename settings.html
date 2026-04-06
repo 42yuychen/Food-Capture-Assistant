@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Food Capture Assistant</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <h1 id="settings-title">Settings</h1>
+
+    <section class="section">
+      <h2 id="label-language">Language / 語言</h2>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="language" value="zh-TW" checked>
+          <div class="radio-content">
+            <span class="radio-label">繁體中文</span>
+            <span class="radio-desc">Traditional Chinese</span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="language" value="en">
+          <div class="radio-content">
+            <span class="radio-label">English</span>
+            <span class="radio-desc">英文</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="label-mode">Analysis Mode</h2>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="mode" value="basic" checked>
+          <div class="radio-content">
+            <span class="radio-label" id="label-mode-basic">Basic / Demo</span>
+            <span class="radio-desc" id="desc-mode-basic"></span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="mode" value="ai">
+          <div class="radio-content">
+            <span class="radio-label" id="label-mode-ai">AI Analysis</span>
+            <span class="radio-desc" id="desc-mode-ai"></span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section" id="section-ai-provider">
+      <h2 id="label-provider">AI Provider</h2>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="aiProvider" value="claude" checked>
+          <div class="radio-content">
+            <span class="radio-label">Claude (Anthropic)</span>
+            <span class="radio-desc" id="desc-claude"></span>
+          </div>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="aiProvider" value="openai">
+          <div class="radio-content">
+            <span class="radio-label">OpenAI (GPT)</span>
+            <span class="radio-desc" id="desc-openai"></span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="section" id="section-claude">
+      <h2 id="label-claude-key">Claude API Key</h2>
+      <div class="field">
+        <input type="password" id="claude-key" placeholder="sk-ant-api03-...">
+        <button class="btn-toggle-vis" data-target="claude-key" id="btn-toggle-claude">👁</button>
+      </div>
+      <p class="field-hint"><span id="hint-claude-prefix"></span> <a href="https://console.anthropic.com/settings/keys" target="_blank">Anthropic Console</a> <span id="hint-claude-suffix"></span></p>
+      <div class="field model-field">
+        <label for="claude-model" id="label-claude-model">Model</label>
+        <select id="claude-model">
+          <option value="claude-sonnet-4-20250514">Claude Sonnet 4</option>
+          <option value="claude-haiku-35-20241022">Claude Haiku 3.5</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section" id="section-openai">
+      <h2 id="label-openai-key">OpenAI API Key</h2>
+      <div class="field">
+        <input type="password" id="openai-key" placeholder="sk-...">
+        <button class="btn-toggle-vis" data-target="openai-key" id="btn-toggle-openai">👁</button>
+      </div>
+      <p class="field-hint"><span id="hint-openai-prefix"></span> <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a> <span id="hint-openai-suffix"></span></p>
+      <div class="field model-field">
+        <label for="openai-model" id="label-openai-model">Model</label>
+        <select id="openai-model">
+          <option value="gpt-4o">GPT-4o</option>
+          <option value="gpt-4o-mini">GPT-4o Mini</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="btn-save" class="btn btn-primary">Save</button>
+      <button id="btn-test" class="btn btn-secondary">Test</button>
+      <span id="status-msg" class="status-msg"></span>
+    </div>
+  </div>
+  <script src="locales.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
